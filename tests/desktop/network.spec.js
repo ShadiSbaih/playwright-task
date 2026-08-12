@@ -69,10 +69,16 @@ test('@mock API failure shows error message', async ({ page }) => {
 
 test('@smoke intercept and log network request', async ({ page }) => {
   const requests = [];
+  const responses = [];
 
   page.on('request', request => {
     requests.push({ method: request.method(), url: request.url() });
-    console.log(`REQUEST: ${request.method()} ${request.url()}`);
+    console.log(`>> ${request.method()} ${request.url()}`);
+  });
+
+  page.on('response', response => {
+    responses.push({ status: response.status(), url: response.url() });
+    console.log(`<< ${response.status()} ${response.url()}`);
   });
 
   await page.route('https://api.test/users', async route => {
@@ -102,6 +108,9 @@ test('@smoke intercept and log network request', async ({ page }) => {
   const apiRequest = requests.find(request => request.url.includes('/users'));
   expect(apiRequest).toBeTruthy();
   expect(apiRequest.method).toBe('GET');
+
+  const apiResponse = responses.find(response => response.url.includes('/users'));
+  expect(apiResponse).toEqual({ status: 200, url: 'https://api.test/users' });
 });
 
 test('@mock login using fake authentication response', async ({ page }) => {

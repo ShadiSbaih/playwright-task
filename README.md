@@ -1,108 +1,62 @@
-# Advanced Playwright Test Suite
+# Answers
 
-A self-contained Playwright Test project demonstrating network interception, API mocking, multi-browser testing, mobile emulation, test tags, and failure artifacts.
+## Task 1 — Network Interception
 
-## Coverage
+### What is network interception and why is it useful in testing?
 
-*   Mock a successful products API response with `route.fulfill()`.
-*   Mock a `500` API response and verify the error state.
-*   Capture and verify network requests.
-*   Mock a login API response.
-*   Block image requests with `route.abort()`.
-*   Run desktop tests on Chromium, Firefox, and WebKit.
-*   Run mobile tests on Pixel 5 and iPhone 12 emulations.
-*   Capture screenshots and videos on failure.
-*   Capture a trace on the first retry.
-*   Generate an HTML report.
+Network interception is the process of observing, modifying, mocking, or blocking browser network traffic. It makes tests deterministic and allows testing success, failure, and edge cases without depending on a live backend.
 
-## Requirements
+### What is the difference between intercepting a request and mocking a response?
 
-*   Node.js 18 or newer
-*   npm
+Intercepting a request means observing or handling the outgoing request. Mocking a response means returning controlled data, usually with `route.fulfill()`, instead of using the real service.
 
-## Installation
+### When would you mock an API response instead of calling the real API?
 
-Install the project dependencies:
+When the backend is unavailable, slow, unstable, costly, destructive, or when a specific response such as HTTP 500 must be tested reliably.
 
-```
-npm install
-```
+### How many network requests are made when loading the homepage?
 
-Install the Playwright browsers:
+In this self-contained suite, loading the homepage with `setContent()` makes zero external network requests. Clicking **Load Users** makes one `GET https://api.test/users` request and receives one response.
 
-```
-npx playwright install chromium firefox webkit
-```
+### What is the largest resource?
 
-## Run the tests
+There are no external homepage resources in this self-contained suite, so there is no largest external resource to compare.
 
-Run the complete suite:
+## Task 3 — Multi-Browser Testing
 
-```
-npx playwright test
-```
+### Which browser does Playwright use by default?
 
-Run one browser project:
+Chromium.
 
-```
-npx playwright test --project=chromium
-npx playwright test --project=firefox
-npx playwright test --project=webkit
-```
+### What is WebKit and which browser uses it?
 
-Run tests by tag:
+WebKit is an open-source browser engine used by Safari. Playwright's `webkit` project provides Safari-engine coverage.
 
-```
-npx playwright test --grep @smoke
-npx playwright test --grep @mock
-npx playwright test --grep @mobile
-```
+## Task 5 — Video Recording
 
-List all discovered tests without running them:
+### In what scenarios would you enable video for all tests instead of only failures?
 
-```
-npx playwright test --list
-```
+For diagnosing intermittent failures, debugging CI-only behavior, investigating visual or timing issues, reviewing complex user flows, or keeping an audit/replay record of every test.
 
-## HTML report
+## Task 7 — Mobile Emulation
 
-The test run creates an HTML report in `playwright-report/`. Open it with:
+### What is the difference between mobile emulation and testing on a real device?
 
-```
-npx playwright show-report
-```
+Mobile emulation simulates settings such as viewport, user agent, touch, and device scale factor in a desktop browser engine. It does not fully reproduce real hardware, operating-system behavior, sensors, performance, browser limitations, or real network conditions.
 
-Example report:
+## Review Questions
 
-![Playwright HTML report](./show-report.png)
+1. `page.route()` intercepts a network request.
+2. `route.fulfill()` returns a fake response; `route.abort()` cancels the request.
+3. `trace: 'on-first-retry'` records a trace when a failed test is retried for the first time.
+4. Run `npx playwright test --project=firefox`.
+5. Trace Viewer replays test actions with screenshots, DOM snapshots, network activity, console messages, and errors.
+6. False. Mobile emulation does not test on a real iOS device.
+7. `screenshot: 'only-on-failure'` saves screenshots only for failed tests.
+8. Use `devices['iPhone 12']`.
 
-## Failure artifacts
+## Images
 
-The configuration stores these artifacts in `test-results/`:
+![HTML report](./show-report.png)
 
-*   Screenshot: only when a test fails
-*   Video: retained when a test fails
-*   Trace: recorded on the first retry
-
-Open a trace with:
-
-```
-npx playwright show-trace test-results/<test-folder>/trace.zip
-```
-
-The intentional failure test is kept skipped in the final clean suite. To generate evidence artifacts, temporarily remove `skip` from the test in `tests/desktop/smoke.spec.js`, run it, and then restore `test.skip`.
-
-## Project structure
-
-```
-.
-|-- tests/
-|   |-- desktop/
-|   |   |-- network.spec.js
-|   |   `-- smoke.spec.js
-|   `-- mobile/
-|       `-- mobile.spec.js
-|-- playwright.config.js
-|-- package.json
-`-- show-report.png
-```
+![Failure screenshot](./test-results/desktop-smoke--smoke-intentional-failure-for-evidence-chromium/test-failed-1.png)
