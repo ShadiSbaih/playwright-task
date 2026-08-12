@@ -4,6 +4,12 @@ Playwright smoke coverage for [AutomationExercise.com](https://automationexercis
 
 ## Evidence screenshots
 
+### Playwright test execution result
+
+The report below shows 8 smoke tests passed with 0 failures, 0 flaky tests, and 0 skipped tests.
+
+![Playwright smoke test results](docs/images/test-results-report.png)
+
 ### Products page
 
 ![AutomationExercise products page](docs/images/products-page.png)
