@@ -17,6 +17,8 @@ test.describe('AutomationExercise checkout for registered users', { tag: ['@smok
   test('passes the authentication gate and places a multi-item order', async ({ page }) => {
     await addItems(page, cartItems);
     await page.getByText('Proceed To Checkout', { exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Register / Login' })).toBeVisible();
+    await page.getByRole('link', { name: 'Register / Login' }).click();
     await expect(page).toHaveURL(/login/);
 
     const account = await createUniqueAccount(page, test.info());
@@ -37,6 +39,8 @@ test.describe('AutomationExercise checkout for registered users', { tag: ['@smok
   test('allows checkout with an optional blank order comment', async ({ page }) => {
     await addItems(page, [cartItems[0]]);
     await page.getByText('Proceed To Checkout', { exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Register / Login' })).toBeVisible();
+    await page.getByRole('link', { name: 'Register / Login' }).click();
     await expect(page).toHaveURL(/login/);
     const account = await createUniqueAccount(page, test.info());
     await page.goto(CART_URL);

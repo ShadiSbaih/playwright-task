@@ -20,6 +20,8 @@ test.describe('AutomationExercise checkout edge cases', { tag: ['@smoke', '@chec
     const item = { product_id: '3', product_name: 'Sleeveless Dress', quantity: '3' };
     await addItems(page, [item]);
     await page.getByText('Proceed To Checkout', { exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Register / Login' })).toBeVisible();
+    await page.getByRole('link', { name: 'Register / Login' }).click();
     await expect(page).toHaveURL(/login/);
     await createUniqueAccount(page, test.info());
     await page.goto(CART_URL);
@@ -34,6 +36,8 @@ test.describe('AutomationExercise checkout edge cases', { tag: ['@smoke', '@chec
     const item = { product_id: '1', product_name: 'Blue Top', quantity: '1' };
     await addItems(page, [item]);
     await page.getByText('Proceed To Checkout', { exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Register / Login' })).toBeVisible();
+    await page.getByRole('link', { name: 'Register / Login' }).click();
     await expect(page).toHaveURL(/login/);
     await createUniqueAccount(page, test.info());
     await page.goto(CART_URL);
