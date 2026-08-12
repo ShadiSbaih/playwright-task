@@ -137,7 +137,7 @@ async function registerAccount(page, account) {
   await page.locator('[data-qa="zipcode"]').fill(account.zipcode);
   await page.locator('[data-qa="mobile_number"]').fill(account.mobile);
   await page.locator('[data-qa="create-account"]').click();
-  await expect(page.getByText('ACCOUNT CREATED!', { exact: true })).toBeVisible();
+  await expect(page.getByText(/account created!/i)).toBeVisible();
   await page.getByRole('link', { name: 'Continue' }).click();
   await expect(page.getByText(new RegExp(`Logged in as\\s+${account.name}`, 'i'))).toBeVisible();
 }

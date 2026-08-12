@@ -48,6 +48,16 @@ test.describe('AutomationExercise login', { tag: ['@smoke', '@login'] }, () => {
           await page.locator('[data-qa="login-button"]').click();
         }
         await expect(page.getByText(new RegExp(credential.expected_message, 'i'))).toBeVisible();
+      } else if (!credential.email || !credential.password || credential.test_case === 'malformed_email') {
+        const emailField = page.locator('[data-qa="login-email"]');
+        const passwordField = page.locator('[data-qa="login-password"]');
+        if (!credential.email || credential.test_case === 'malformed_email') {
+          await expect(emailField).toHaveJSProperty('validity.valid', false);
+        }
+        if (!credential.password) {
+          await expect(passwordField).toHaveJSProperty('validity.valid', false);
+        }
+        await expect(page).toHaveURL(/login/);
       } else {
         await expect(page.getByText(credential.expected_message, { exact: true })).toBeVisible();
         await expect(page).toHaveURL(/login/);
