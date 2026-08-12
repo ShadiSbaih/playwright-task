@@ -1,12 +1,14 @@
 {
-  "name": "playwright-advanced-task",
+  "name": "playwright-automationexercise-smoke",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
     "test:smoke": "playwright test --grep @smoke",
-    "test:mock": "playwright test --grep @mock",
+    "test:login": "playwright test --grep @login",
+    "test:cart": "playwright test --grep @cart",
+    "test:checkout": "playwright test --grep @checkout",
     "test:mobile": "playwright test --grep @mobile",
     "report": "playwright show-report"
   },
