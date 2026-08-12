@@ -57,6 +57,6 @@ Mobile emulation simulates settings such as viewport, user agent, touch, and dev
 
 ## Images
 
-![HTML report](./show-report.png)
+![HTML report](<D:/playwright project/show-report.png>)
 
-![Failure screenshot](./test-results/desktop-smoke--smoke-intentional-failure-for-evidence-chromium/test-failed-1.png)
+![Failure screenshot](<D:/playwright project/test-results/desktop-smoke--smoke-intentional-failure-for-evidence-chromium/test-failed-1.png>)
