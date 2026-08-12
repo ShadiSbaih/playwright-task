@@ -10,23 +10,7 @@ The report below shows 8 smoke tests passed with 0 failures, 0 flaky tests, and 
 
 ![Playwright smoke test results](docs/images/test-results-report.png)
 
-### Products page
 
-![AutomationExercise products page](docs/images/products-page.png)
-
-### Login page
-
-![AutomationExercise login page](docs/images/login-page.png)
-
-### Cart with a product
-
-![AutomationExercise cart with Blue Top](docs/images/cart-page.png)
-
-### Empty cart state
-
-![AutomationExercise empty cart](docs/images/empty-cart.png)
-
-## Running the tests
 
 ```
 npm install
