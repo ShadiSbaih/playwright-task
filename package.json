@@ -1,0 +1,16 @@
+{
+  "name": "playwright-advanced-task",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:mock": "playwright test --grep @mock",
+    "test:mobile": "playwright test --grep @mobile",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}
