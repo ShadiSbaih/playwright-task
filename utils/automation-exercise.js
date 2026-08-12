@@ -86,10 +86,7 @@ async function cartTotals(page) {
     items.push({ quantity, unitPrice, lineTotal });
   }
 
-  return {
-    items,
-    total: items.reduce((sum, item) => sum + item.lineTotal, 0)
-  };
+  return { items, total: items.reduce((sum, item) => sum + item.lineTotal, 0) };
 }
 
 function accountFromEnvironment() {
@@ -125,7 +122,6 @@ async function registerAccount(page, account) {
   await page.locator('[data-qa="signup-name"]').fill(account.name);
   await page.locator('[data-qa="signup-email"]').fill(account.email);
   await page.locator('[data-qa="signup-button"]').click();
-
   await expect(page.locator('[data-qa="password"]')).toBeVisible();
   await page.locator('#id_gender1').check();
   await page.locator('[data-qa="password"]').fill(account.password);
@@ -184,23 +180,8 @@ async function placeOrder(page, comment = 'Smoke test order') {
 }
 
 module.exports = {
-  BASE_URL,
-  PRODUCTS_URL,
-  CART_URL,
-  LOGIN_URL,
-  productCard,
-  cartRow,
-  moneyToNumber,
-  addProductFromListing,
-  addProductWithQuantity,
-  addItems,
-  cartTotals,
-  accountFromEnvironment,
-  fillLogin,
-  login,
-  registerAccount,
-  createUniqueAccount,
-  proceedToCheckout,
-  verifyCheckout,
-  placeOrder
+  BASE_URL, PRODUCTS_URL, CART_URL, LOGIN_URL, productCard, cartRow,
+  moneyToNumber, addProductFromListing, addProductWithQuantity, addItems,
+  cartTotals, accountFromEnvironment, fillLogin, login, registerAccount,
+  createUniqueAccount, proceedToCheckout, verifyCheckout, placeOrder
 };
