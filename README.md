@@ -10,6 +10,12 @@ The report below shows 8 smoke tests passed with 0 failures, 0 flaky tests, and 
 
 ![Playwright smoke test results](docs/images/test-results-report.png)
 
+### Login-to-order CSV scenarios
+
+The CSV-driven end-to-end order scenarios completed successfully: 3 passed.
+
+![Login-to-order CSV scenario results](docs/images/login-to-order-results.png)
+
 
 
 ```
@@ -23,6 +29,7 @@ Selective suites:
 npm run test:login
 npm run test:cart
 npm run test:checkout
+npm run test:orders
 ```
 
 The valid-login CSV row requires a real demo account supplied through environment variables:
@@ -34,3 +41,10 @@ npm run test:login
 ```
 
 Test data is stored in `data/login-credentials.csv` and `data/cart-items.csv`.
+
+The login-to-order scenarios are defined in `data/order-scenarios.csv`. Each run
+checks the cart row count and quantities against that file, completes checkout,
+and updates the scenario's `status` column to `PASS` or `FAIL`. The order suite
+reads the `valid_login` row from `data/login-credentials.csv`; its placeholders
+are resolved from `AE_TEST_EMAIL` and `AE_TEST_PASSWORD`, so real passwords are
+not committed to the repository.

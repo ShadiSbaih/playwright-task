@@ -114,7 +114,12 @@ async function fillLogin(page, account) {
 async function login(page, account) {
   await page.goto(LOGIN_URL);
   await fillLogin(page, account);
-  await expect(page.getByText(/logged in as/i)).toBeVisible();
+  const loggedInAs = page.getByText(/logged in as/i);
+  const loginError = page.getByText('Your email or password is incorrect!', { exact: true });
+  await expect(loggedInAs.or(loginError)).toBeVisible();
+  if (await loginError.isVisible()) {
+    throw new Error('Login failed: AutomationExercise rejected the configured AE_TEST_EMAIL or AE_TEST_PASSWORD.');
+  }
 }
 
 async function registerAccount(page, account) {
@@ -158,6 +163,25 @@ async function proceedToCheckout(page) {
   await expect(page).toHaveURL(/checkout/);
 }
 
+async function clearCart(page) {
+  await page.goto(CART_URL);
+  const rows = page.locator('tbody tr[id^="product-"]');
+  while (await rows.count()) {
+    const row = rows.first();
+    const productId = (await row.getAttribute('id')).replace('product-', '');
+    const deleteResponse = page.waitForResponse(response =>
+      response.url().includes(`/delete_cart/${productId}`)
+    );
+    await row.locator('.cart_quantity_delete').click();
+    const response = await deleteResponse;
+    if (!response.ok()) {
+      throw new Error(`Could not clear product ${productId} from the account cart (HTTP ${response.status()}).`);
+    }
+    await page.reload();
+    await expect(page.locator(`#product-${productId}`)).toHaveCount(0);
+  }
+}
+
 async function verifyCheckout(page, expectedItems) {
   for (const item of expectedItems) {
     const row = cartRow(page, item.product_id);
@@ -183,5 +207,5 @@ module.exports = {
   BASE_URL, PRODUCTS_URL, CART_URL, LOGIN_URL, productCard, cartRow,
   moneyToNumber, addProductFromListing, addProductWithQuantity, addItems,
   cartTotals, accountFromEnvironment, fillLogin, login, registerAccount,
-  createUniqueAccount, proceedToCheckout, verifyCheckout, placeOrder
+  createUniqueAccount, proceedToCheckout, clearCart, verifyCheckout, placeOrder
 };

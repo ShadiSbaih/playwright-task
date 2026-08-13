@@ -9,6 +9,7 @@
     "test:login": "playwright test --grep @login",
     "test:cart": "playwright test --grep @cart",
     "test:checkout": "playwright test --grep @checkout",
+    "test:orders": "playwright test tests/desktop/login-to-order-csv.spec.js --project=chromium",
     "test:mobile": "playwright test --grep @mobile",
     "report": "playwright show-report"
   },

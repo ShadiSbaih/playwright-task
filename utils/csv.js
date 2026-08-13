@@ -56,4 +56,48 @@ function resolveEnvironmentValues(record, defaults = {}) {
   ]));
 }
 
-module.exports = { readCsv, resolveEnvironmentValues };
+function escapeCsvCell(value) {
+  const text = String(value ?? '');
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function updateCsvStatus(filePath, key, status, keyColumn = 'test_case') {
+  const absolutePath = path.resolve(filePath);
+  const lockPath = `${absolutePath}.lock`;
+  const startedAt = Date.now();
+  let lockHandle;
+
+  // Tests may run in more than one browser project. A small lock prevents
+  // concurrent status updates from overwriting each other.
+  while (!lockHandle) {
+    try {
+      lockHandle = fs.openSync(lockPath, 'wx');
+    } catch (error) {
+      if (error.code !== 'EEXIST' || Date.now() - startedAt > 10_000) throw error;
+    }
+  }
+
+  try {
+    const lines = fs.readFileSync(absolutePath, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
+    const headers = parseCsvLine(lines[0]);
+    const keyIndex = headers.indexOf(keyColumn);
+    const statusIndex = headers.indexOf('status');
+    if (keyIndex < 0 || statusIndex < 0) {
+      throw new Error(`CSV must contain '${keyColumn}' and 'status' columns: ${absolutePath}`);
+    }
+
+    const updatedLines = lines.map((line, index) => {
+      if (index === 0 || !line.trim() || line.trim().startsWith('#')) return line;
+      const cells = parseCsvLine(line);
+      if (cells[keyIndex] !== key) return line;
+      cells[statusIndex] = status;
+      return cells.map(escapeCsvCell).join(',');
+    });
+    fs.writeFileSync(absolutePath, updatedLines.join('\n'), 'utf8');
+  } finally {
+    fs.closeSync(lockHandle);
+    fs.unlinkSync(lockPath);
+  }
+}
+
+module.exports = { readCsv, resolveEnvironmentValues, updateCsvStatus };
