@@ -1,0 +1,19 @@
+{
+  "environments": {
+    "local": {
+      "baseUrl": "https://automationexercise.com",
+      "timeout": 30000
+    },
+    "staging": {
+      "baseUrl": "https://automationexercise.com",
+      "timeout": 45000
+    }
+  },
+  "searchCategories": [
+    { "keyword": "top", "expectedCategory": "Tops" },
+    { "keyword": "dress", "expectedCategory": "Dresses" },
+    { "keyword": "jean", "expectedCategory": "Jeans" }
+  ],
+  "expectedTitle": "Automation Exercise",
+  "supportEmail": "feedback@automationexercise.com"
+}

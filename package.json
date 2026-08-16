@@ -1,19 +1,21 @@
 {
-  "name": "playwright-automationexercise-smoke",
+  "name": "playwright-automationexercise-advanced",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
-    "test:smoke": "playwright test --grep @smoke",
-    "test:login": "playwright test --grep @login",
-    "test:cart": "playwright test --grep @cart",
-    "test:checkout": "playwright test --grep @checkout",
-    "test:orders": "playwright test tests/desktop/login-to-order-csv.spec.js --project=chromium",
-    "test:mobile": "playwright test --grep @mobile",
+    "test:advanced": "playwright test --grep @advanced --project=chromium",
+    "test:auth": "playwright test tests/specs/authentication.spec.ts --project=chromium",
+    "test:api": "playwright test tests/specs/api.spec.ts tests/specs/api-client.spec.ts --project=chromium",
+    "test:mock": "playwright test tests/specs/mocking.spec.ts --project=chromium",
+    "test:visual": "playwright test tests/specs/visual.spec.ts --update-snapshots --project=chromium",
+    "test:all": "playwright test --project=chromium",
     "report": "playwright show-report"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1"
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3"
   }
 }
