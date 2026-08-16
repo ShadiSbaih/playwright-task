@@ -4,6 +4,9 @@ import { HomePage } from '../pages/HomePage';
 import { ENV } from '../utils/env';
 
 test.describe('TASK 7 — API-Assisted E2E Test @advanced', () => {
+  // Start with fresh unauthenticated context so UI login form is visible
+  test.use({ storageState: { cookies: [], origins: [] } });
+
   const timestamp = Date.now();
   const tempUser = {
     name: `API E2ETester ${timestamp}`,
